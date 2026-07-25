@@ -48,4 +48,22 @@ void main() {
     final upgraded = progress.copyWith(questionsCompletedToday: 4);
     expect(upgraded.isQuotaMet, isTrue);
   });
+
+  test('a quota of 0 disables blocking without counting as a completed day', () {
+    final disabled = DailyProgress(
+      date: DateTime(2026, 2, 1),
+      questionsCompletedToday: 0,
+      dailyQuota: 0,
+      startOfDayTotal: 10,
+    );
+
+    expect(disabled.isQuotaDisabled, isTrue);
+    expect(disabled.isQuotaMet, isTrue);
+    expect(disabled.isBaseQuotaMet, isFalse);
+    expect(
+      disabled.copyWith(questionsCompletedToday: 5).isBaseQuotaMet,
+      isFalse,
+    );
+    expect(disabled.copyWith(quotaPenalty: 3).isQuotaMet, isTrue);
+  });
 }

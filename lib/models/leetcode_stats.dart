@@ -87,10 +87,15 @@ class DailyProgress {
     this.quotaPenalty = 0,
   });
 
-  bool get isQuotaMet => questionsCompletedToday >= (dailyQuota + quotaPenalty);
+  /// A quota of 0 turns the app off.
+  bool get isQuotaDisabled => dailyQuota <= 0;
+
+  bool get isQuotaMet =>
+      isQuotaDisabled || questionsCompletedToday >= (dailyQuota + quotaPenalty);
 
   /// Returns true if base quota is met (ignoring penalty) - used for weekly goal tracking
-  bool get isBaseQuotaMet => questionsCompletedToday >= dailyQuota;
+  bool get isBaseQuotaMet =>
+      !isQuotaDisabled && questionsCompletedToday >= dailyQuota;
 
   Map<String, dynamic> toJson() {
     return {

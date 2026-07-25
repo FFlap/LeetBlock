@@ -806,16 +806,6 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                   'Streak',
                   style: GoogleFonts.inter(fontSize: 10, color: Colors.white38),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  'Higher of app-local and LeetCode',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
-                    fontSize: 9,
-                    color: Colors.white30,
-                    height: 1.2,
-                  ),
-                ),
               ],
             ),
           ),

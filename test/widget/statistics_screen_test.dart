@@ -157,7 +157,7 @@ void main() {
     },
   );
 
-  testWidgets('StatisticsScreen shows the max display streak and helper text', (
+  testWidgets('StatisticsScreen shows the max display streak', (
     tester,
   ) async {
     final now = DateTime(2026, 3, 21, 22, 0);
@@ -229,7 +229,6 @@ void main() {
     await tester.tap(find.text('LeetCode'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Higher of app-local and LeetCode'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
   });
 }

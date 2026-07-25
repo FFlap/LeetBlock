@@ -50,6 +50,34 @@ class DailyProgressStoreTest {
         assertEquals(4, snapshot.baseQuota)
         assertEquals(2, snapshot.penalty)
         assertEquals(6, snapshot.totalQuota)
+        assertFalse(snapshot.isQuotaDisabled)
+    }
+
+    @Test
+    fun snapshotPreservesZeroQuotaAsDisabled() {
+        val progress = JSONObject(
+            mapOf(
+                "questionsCompletedToday" to 0,
+                "quotaPenalty" to 3,
+            ),
+        )
+
+        val snapshot = DailyProgressStore.snapshot(progress, baseQuota = 0)
+
+        assertEquals(0, snapshot.baseQuota)
+        assertTrue(snapshot.isQuotaDisabled)
+    }
+
+    @Test
+    fun normalizeKeepsZeroQuota() {
+        val normalized = DailyProgressStore.normalize(
+            current = null,
+            baseQuota = 0,
+            todayKey = "2026-02-28",
+            nowIso = "2026-02-28T09:00:00.000",
+        )
+
+        assertEquals(0, normalized.progress.getInt("dailyQuota"))
     }
 
     @Test

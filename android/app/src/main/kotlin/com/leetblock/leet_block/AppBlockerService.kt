@@ -490,7 +490,8 @@ class AppBlockerService : Service() {
 
         try {
             val snapshot = getQuotaSnapshot(prefs)
-            return snapshot.completed >= snapshot.totalQuota
+            // A disabled quota must not be revived by an accrued penalty.
+            return snapshot.isQuotaDisabled || snapshot.completed >= snapshot.totalQuota
         } catch (e: Exception) {
             Log.e(TAG, "Error checking quota", e)
             return false
@@ -503,7 +504,7 @@ class AppBlockerService : Service() {
 
         try {
             val snapshot = getQuotaSnapshot(prefs)
-            return snapshot.completed >= snapshot.baseQuota
+            return !snapshot.isQuotaDisabled && snapshot.completed >= snapshot.baseQuota
         } catch (e: Exception) {
             Log.e(TAG, "Error checking base quota", e)
             return false

@@ -9,6 +9,10 @@ data class DailyProgressSnapshot(
 ) {
     val totalQuota: Int
         get() = baseQuota + penalty
+
+    /** A quota of 0 turns the app off. */
+    val isQuotaDisabled: Boolean
+        get() = baseQuota <= 0
 }
 
 data class NormalizedDailyProgress(
