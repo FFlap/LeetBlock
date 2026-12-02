@@ -13,8 +13,7 @@ void main() {
     () async {
       final now = DateTime(2026, 2, 10, 13, 0);
       final todayStartSeconds =
-          DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/
-          1000;
+          DateTime(now.year, now.month, now.day).millisecondsSinceEpoch ~/ 1000;
 
       final client = FakeHttpClient((request) async {
         final req = request as http.Request;

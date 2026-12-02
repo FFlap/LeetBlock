@@ -135,9 +135,14 @@ class LeetCodeService {
           }
         }
 
-        // Count submissions from today
+        // Count submissions since the user's local midnight
         final now = _now().toUtc();
-        final todayStart = DateTime.utc(now.year, now.month, now.day);
+        final localNow = now.toLocal();
+        final todayStart = DateTime(
+          localNow.year,
+          localNow.month,
+          localNow.day,
+        );
         int todaySubmissions = 0;
 
         if (recentSubmissions != null) {
@@ -148,7 +153,6 @@ class LeetCodeService {
             }
             final submissionDate = DateTime.fromMillisecondsSinceEpoch(
               timestamp * 1000,
-              isUtc: true,
             );
             if (!submissionDate.isBefore(todayStart)) {
               todaySubmissions++;
@@ -441,10 +445,16 @@ class LeetCodeService {
 
         // Parse recent submissions
         final List<Map<String, dynamic>> recentProblems = [];
-        final now = _now().toUtc();
-        final todayStart = DateTime.utc(now.year, now.month, now.day);
-        final weekStart = todayStart.subtract(
-          Duration(days: todayStart.weekday - 1),
+        final localNow = _now().toLocal();
+        final todayStart = DateTime(
+          localNow.year,
+          localNow.month,
+          localNow.day,
+        );
+        final weekStart = DateTime(
+          todayStart.year,
+          todayStart.month,
+          todayStart.day - (todayStart.weekday - 1),
         );
 
         // Weekly activity: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
@@ -459,7 +469,6 @@ class LeetCodeService {
             }
             final submissionDate = DateTime.fromMillisecondsSinceEpoch(
               timestamp * 1000,
-              isUtc: true,
             );
 
             // Count today's submissions
