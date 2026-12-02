@@ -45,6 +45,9 @@ jobs:
           } > android/local.properties
 
       - name: Run Flutter tests
+        # Non-UTC zone so local-day logic is exercised.
+        env:
+          TZ: America/Los_Angeles
         run: flutter test
 
       - name: Run Android unit tests

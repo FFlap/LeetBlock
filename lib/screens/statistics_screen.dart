@@ -1045,10 +1045,14 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     if (period == '1W') {
       data = List.filled(7, 0.0);
       for (int i = 6; i >= 0; i--) {
-        final day = today.subtract(Duration(days: i));
+        final day = DateTime(today.year, today.month, today.day - i);
         // Sum for this day
         calendar.forEach((ts, count) {
-          final date = DateTime.fromMillisecondsSinceEpoch(ts * 1000);
+          // Calendar keys are UTC-midnight buckets; read them as UTC dates.
+          final date = DateTime.fromMillisecondsSinceEpoch(
+            ts * 1000,
+            isUtc: true,
+          );
           if (date.year == day.year &&
               date.month == day.month &&
               date.day == day.day) {
@@ -1063,9 +1067,13 @@ class _StatisticsScreenState extends State<StatisticsScreen>
       // 1M
       data = List.filled(30, 0.0);
       for (int i = 29; i >= 0; i--) {
-        final day = today.subtract(Duration(days: i));
+        final day = DateTime(today.year, today.month, today.day - i);
         calendar.forEach((ts, count) {
-          final date = DateTime.fromMillisecondsSinceEpoch(ts * 1000);
+          // Calendar keys are UTC-midnight buckets; read them as UTC dates.
+          final date = DateTime.fromMillisecondsSinceEpoch(
+            ts * 1000,
+            isUtc: true,
+          );
           if (date.year == day.year &&
               date.month == day.month &&
               date.day == day.day) {
